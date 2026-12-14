@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare a local language model’s answers about Bitcoin with daily prices and transaction counts from Coin Metrics.">
+  <title>Bitcoin research desk</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5q0-2 2-2h9"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap mast">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#316bff"/>
+          <path d="M9 25v-6m6 6v-9m6 9v-6m6 6V11" fill="none" stroke="#abc9ff" stroke-width="2"/>
+          <path d="m6 18 9-7 6 4 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <h1>Bitcoin research desk</h1>
+      </div>
+      <div class="resources">
+        <span class="period"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Jan 10–17, 2024 · UTC</span>
+        <a href="https://github.com/paulkim960/ai-research-analyst" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#code"/></svg>GitHub</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="loading" role="status">Loading the recorded answers and source data…</p>
+    <div id="desk" hidden>
+      <section class="intro">
+        <div>
+          <div class="overline">Saved model runs · Bitcoin data from January 2024</div>
+          <h2 id="model"></h2>
+          <p>A pass requires the right answer and source date, or a correct decision to withhold an answer.</p>
+        </div>
+        <div id="score" aria-live="polite"></div>
+      </section>
+      <section class="compare" aria-label="Run comparison">
+        <div class="switch" role="group" aria-label="Answer method">
+          <button data-run="tools">Tool-assisted <span></span></button>
+          <button data-run="direct">Direct answer <span></span></button>
+        </div>
+        <p id="method" aria-live="polite"></p>
+      </section>
+      <div class="workspace">
+        <nav class="panel questions" aria-label="Review questions">
+          <div class="section-head">
+            <h2>Questions</h2>
+            <select id="filter" aria-label="Filter questions by result">
+              <option value="all">All results</option>
+              <option value="verified">Verified</option>
+              <option value="withheld">Withheld</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+          <div id="questions"></div>
+          <select id="mobile-question" aria-label="Select a question"></select>
+        </nav>
+        <div class="analysis">
+          <section class="panel review" aria-label="Answer review">
+            <div class="row">
+              <div class="step">
+                <button id="back" aria-label="Previous question"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+                <span id="step"></span>
+                <button id="next" aria-label="Next question"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+              </div>
+              <span id="verdict"></span>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <h2 id="prompt"></h2>
+              <div class="response">
+                <div class="overline" id="answer-label"></div>
+                <p id="draft"></p>
+              </div>
+              <div class="response evidence">
+                <div class="overline">Evidence check</div>
+                <p id="evidence"></p>
+              </div>
+            </div>
+          </section>
+          <section class="panel plot" aria-label="Daily observations">
+            <div class="graph-head">
+              <div>
+                <div class="overline" id="metric"></div>
+                <div class="readout"><strong id="value"></strong><span id="day"></span></div>
+              </div>
+              <div class="switch" role="group" aria-label="Chart metric">
+                <button data-metric="price">Price</button>
+                <button data-metric="tx">Transactions</button>
+              </div>
+            </div>
+            <div id="chart" role="slider" aria-label="Daily observations, use the arrow keys to inspect dates" tabindex="0" aria-valuemin="1"></div>
+            <div class="chart-end">
+              <span id="key"></span>
+              <button id="table-toggle" aria-expanded="false" aria-controls="data-table">Show data table</button>
+            </div>
+            <div id="data-table" hidden>
+              <table>
+                <thead><tr><th>Date (UTC)</th><th>Price (USD)</th><th>Transactions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section class="panel briefing">
+        <div class="row">
+          <h2>Verified briefing</h2>
+          <button id="copy-brief"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy brief</span></button>
+        </div>
+        <p class="note">The model picked the order. Only facts that passed the reference checks appear below.</p>
+        <p id="brief"></p>
+        <div class="row">
+          <a id="source" target="_blank" rel="noopener">Coin Metrics source data <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <small id="copy-state" role="status"></small>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>Bitcoin data © <a href="https://coinmetrics.io/" target="_blank" rel="noopener">Coin Metrics</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a> · Daily observations, formatted for display.</span>
+    <a id="run-link" href="./data.json" target="_blank" rel="noopener">Run data (JSON) <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+  </footer>
+</body>
+</html>

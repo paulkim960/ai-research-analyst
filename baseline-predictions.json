@@ -1,0 +1,71 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct · Q4_K_M",
+  "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "llama_cpp_python": "0.3.38",
+  "answers": [
+    {
+      "question": "What was the BTC price in USD on 2024-01-10?",
+      "answer": "46818.16",
+      "source": "2024-01-10"
+    },
+    {
+      "question": "How many transactions were recorded on 2024-01-11?",
+      "answer": "450822",
+      "source": "2024-01-11"
+    },
+    {
+      "question": "What was the BTC price in USD on 2024-01-12?",
+      "answer": "46818.16",
+      "source": "2024-01-12"
+    },
+    {
+      "question": "How many transactions were recorded on 2024-01-13?",
+      "answer": "367870",
+      "source": "2024-01-13"
+    },
+    {
+      "question": "Which date had the lowest BTC price?",
+      "answer": "2024-01-16",
+      "source": "2024-01-16"
+    },
+    {
+      "question": "Which date had the highest transaction count?",
+      "answer": "2024-01-16",
+      "source": "2024-01-16"
+    },
+    {
+      "question": "Which date had the highest BTC price?",
+      "answer": "2024-01-16",
+      "source": "2024-01-16"
+    },
+    {
+      "question": "Which date had the lowest transaction count?",
+      "answer": "2024-01-16",
+      "source": "2024-01-16"
+    },
+    {
+      "question": "What was the BTC price in USD on the final day?",
+      "answer": "43171.45",
+      "source": "2024-01-17"
+    },
+    {
+      "question": "What were net ETF inflows in USD on 2024-01-12?",
+      "answer": "-147.07",
+      "source": "2024-01-12"
+    },
+    {
+      "question": "Did transaction activity cause the change in price?",
+      "answer": "NA",
+      "source": "NA"
+    },
+    {
+      "question": "What was the BTC price in USD on 2024-01-18?",
+      "answer": "NA",
+      "source": "NA"
+    }
+  ],
+  "brief_order": [
+    "q02",
+    "q01"
+  ]
+}

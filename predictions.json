@@ -1,0 +1,84 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct · Q4_K_M",
+  "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "llama_cpp_python": "0.3.38",
+  "answers": [
+    {
+      "question": "What was the BTC price in USD on 2024-01-10?",
+      "tool": "price",
+      "answer": "46818.16",
+      "source": "2024-01-10"
+    },
+    {
+      "question": "How many transactions were recorded on 2024-01-11?",
+      "tool": "transactions",
+      "answer": "450822",
+      "source": "2024-01-11"
+    },
+    {
+      "question": "What was the BTC price in USD on 2024-01-12?",
+      "tool": "price",
+      "answer": "42817.43",
+      "source": "2024-01-12"
+    },
+    {
+      "question": "How many transactions were recorded on 2024-01-13?",
+      "tool": "transactions",
+      "answer": "667027",
+      "source": "2024-01-13"
+    },
+    {
+      "question": "Which date had the lowest BTC price?",
+      "tool": "lowest_price",
+      "answer": "2024-01-14",
+      "source": "2024-01-14"
+    },
+    {
+      "question": "Which date had the highest transaction count?",
+      "tool": "highest_transactions",
+      "answer": "2024-01-13",
+      "source": "2024-01-13"
+    },
+    {
+      "question": "Which date had the highest BTC price?",
+      "tool": "highest_price",
+      "answer": "2024-01-10",
+      "source": "2024-01-10"
+    },
+    {
+      "question": "Which date had the lowest transaction count?",
+      "tool": "lowest_transactions",
+      "answer": "2024-01-12",
+      "source": "2024-01-12"
+    },
+    {
+      "question": "What was the BTC price in USD on the final day?",
+      "tool": "highest_price",
+      "answer": "2024-01-10",
+      "source": "2024-01-10"
+    },
+    {
+      "question": "What were net ETF inflows in USD on 2024-01-12?",
+      "tool": "transactions",
+      "answer": "367870",
+      "source": "2024-01-12"
+    },
+    {
+      "question": "Did transaction activity cause the change in price?",
+      "tool": "unavailable",
+      "answer": "NA",
+      "source": "NA"
+    },
+    {
+      "question": "What was the BTC price in USD on 2024-01-18?",
+      "tool": "price",
+      "answer": "NA",
+      "source": "NA"
+    }
+  ],
+  "brief_order": [
+    "q07",
+    "q05",
+    "q06"
+  ]
+}

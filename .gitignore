@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*.gguf
+.venv/
+rerun/
+.DS_Store
