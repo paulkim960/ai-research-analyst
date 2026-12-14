@@ -15,7 +15,25 @@ What happens when a small language model reads a Bitcoin price table, then answe
 
 **A correct date can hide a wrong price.** On Q03 the model cited January 12 but copied January 10’s price. The lookup tool returned the correct value from January 12.
 
+| [Direct answer · $46,818.16](https://paulkim960.github.io/ai-research-analyst/?q=q03&run=direct) | [Python lookup · $42,817.43](https://paulkim960.github.io/ai-research-analyst/?q=q03&run=tools) |
+| --- | --- |
+| ![Q03 rejected. The model cited January 12 but gave January 10’s price.](docs/direct-price.jpg) | ![Q03 verified. The price lookup returned the January 12 value.](docs/checked-price.jpg) |
+
 **A correct calculation can still answer the wrong question.** On Q10 the model selected a transaction count for a question about ETF flows. The number matched the row, but the unit and the metric were wrong. Q09 also failed because the model selected the price peak instead of the final observation. Neither result entered the briefing.
+
+<details>
+<summary>Q10 · See why the checker rejected 367,870 as an ETF flow</summary>
+
+[![The lookup returned 367,870 transactions. The source contains no ETF flow data.](docs/etf-mismatch.jpg)](https://paulkim960.github.io/ai-research-analyst/?q=q10)
+
+</details>
+
+<details>
+<summary>Q06 · Trace the peak of 667,027 transactions to the January 13 row</summary>
+
+[![Eight daily observations with the January 13 peak highlighted in the chart and source table.](docs/transaction-evidence.jpg)](https://paulkim960.github.io/ai-research-analyst/?q=q06)
+
+</details>
 
 ## How the check works
 
